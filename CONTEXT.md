@@ -5,7 +5,7 @@ This context describes the language for a cricket scoring and match management a
 ## Language
 
 **Match**:
-A durable cricket contest between two teams. A match can be draft, scheduled, live, completed, or abandoned, and remains available after scoring ends.
+A durable cricket contest between two teams. A match can be draft, live, or completed, and remains available after scoring ends.
 _Avoid_: Game, fixture when referring to the scored contest itself
 
 **Limited-Overs Match**:
@@ -45,23 +45,39 @@ The batting, bowling, fielding, partnership, and team summaries derived from a c
 _Avoid_: Final stats, analytics
 
 **Participant**:
-A user who is involved with a match and can see that match. Involvement comes from an explicit match role, selection in the match's Playing Side, or being added as a Spectator.
+A User who is involved with a match and can see that match. Involvement comes from an explicit match role, being selected as a User Player in the Playing Side, or being added as a Spectator.
 _Avoid_: Public viewer, follower
 
 **Playing Side**:
-The set of players selected to play for a team in a match. Selection in the Playing Side makes a user a Participant for that match.
+The set of Players selected to play for a team in a match.
 _Avoid_: Playing XI, roster, squad when referring to a selected match lineup that may not contain exactly eleven players
 
 **Match Team**:
 A team as it exists inside one match, including its name and selected players for that match. Reusing the same team name in another match does not make it the same Match Team.
 _Avoid_: Club, organization, permanent team
 
+**Batting Match Team**:
+The Match Team currently batting in an innings.
+_Avoid_: Batting side
+
+**Bowling Match Team**:
+The Match Team currently bowling in an innings.
+_Avoid_: Fielding side
+
 **Player**:
-A cricket identity selected or available to play in a match. A Player can exist without a linked User account.
+A cricket identity selected or available to play in a match. A Player is either a User Player or a Guest Player.
 _Avoid_: Athlete, member
 
+**User Player**:
+A User selected as a Player in a match's Playing Side.
+_Avoid_: Linked Player
+
+**Guest Player**:
+A match-local Player with no login account.
+_Avoid_: Unlinked Player
+
 **User**:
-A person with a login account. A User may be linked to one or more Player identities.
+A person with a login account.
 _Avoid_: Account when referring to the person
 
 **Organizer**:
@@ -75,3 +91,21 @@ _Avoid_: Scorekeeper
 **Spectator**:
 A Participant who can view a match without playing, organizing, or scoring it.
 _Avoid_: Public viewer, anonymous viewer
+
+## Example Dialogue
+
+**Organizer**: I am creating a Match between Falcons and Rangers.
+
+**Domain Expert**: Those are Match Teams, so their names and Playing Sides belong only to this Match.
+
+**Organizer**: I will add Priya as a User Player and Aman as a Guest Player.
+
+**Domain Expert**: Priya is a Participant because she is a User Player. Aman can appear in the scorecard as a Player, but he has no login access as a Guest Player.
+
+**Scorer**: Falcons are the Batting Match Team for the first Innings, and Rangers are the Bowling Match Team.
+
+**Domain Expert**: Record each Delivery. Wides and No-balls are Extras, and Wickets use the supported Wicket types.
+
+**Spectator**: I only need to watch the live score and scorecard.
+
+**Domain Expert**: Then you are a Spectator, which means read-only access without organizing, playing, or scoring.
